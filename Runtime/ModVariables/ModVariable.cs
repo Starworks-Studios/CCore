@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 [System.Serializable]
 public class ModVariable<Data, TModifier> : ModVariable<Data, TModifier, bool> where TModifier : Modifier<Data, bool> { } // Mode defaults to bool
@@ -39,6 +40,10 @@ public class ModVariable<Data, TModifier, Mode> : IVariableAccess<Data>
     }
     void OnChange()
     {
+        //unstable sort
+        //modifiers.Sort((a, b) => a.Priority.CompareTo(b.Priority));
+        //stable sort
+        modifiers = modifiers.OrderBy(m => m.Priority).ToList();
         OnChangeEvent.Trigger(GetValue());
     }
 
@@ -63,8 +68,8 @@ public class ModVariable<Data, TModifier, Mode> : IVariableAccess<Data>
         Data value = BaseValue();
         for (int i = 0; i < modifiers.Count; i++)
         {
-            if (modifiers[i].skip) continue;
-            value = modifiers[i].Modify(ref value, in mode);
+            if (modifiers[i]?.skip ?? true) continue;
+            modifiers[i].Modify(ref value, in mode);
         }
         return value;
     }

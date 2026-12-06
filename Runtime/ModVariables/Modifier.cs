@@ -4,20 +4,31 @@ using UnityEngine;
 
 public abstract class Modifier
 {
-    public Event ChangedEvent = new Event();
+    private Event changedEvent = new Event();
+    public EventBroadcaster ChangedEvent => changedEvent;
     protected void MarkChanged()
     {
-        ChangedEvent.Trigger();
+        changedEvent.Trigger();
     }
+    public float Priority => useSpecifiedPriority ? specifiedPriority : basePriority;
+    protected virtual float basePriority => 0f;
+    private float specifiedPriority = 0f;
+    bool useSpecifiedPriority = false;
     private bool removeMe = false;
     public virtual bool RemoveMe => removeMe; // when true, this modifier will be removed from mod variables
     public void RemoveFromAllModifiables() { removeMe = true; }
     public bool skip { get; private set; } = false;
     public void SetSkip(bool shouldSkip) { skip = shouldSkip; }
+    public void SetPriority(float newPriority)
+    {
+        specifiedPriority = newPriority;
+        useSpecifiedPriority = true;
+        MarkChanged();
+    }
 }
 public abstract class Modifier<Data, Mode> : Modifier
 {
-    public abstract Data Modify(ref Data data, in Mode mode);
+    public abstract void Modify(ref Data data, in Mode mode);
 }
 
 public abstract class Modifier<Data> : Modifier<Data, bool> { }

@@ -32,10 +32,9 @@ public class FloatMultiplier : Modifier<float>
         SetFactorLambda(factorLambda);
     }
 
-    public override float Modify(ref float data, in bool mode)
+    public override void Modify(ref float data, in bool mode)
     {
         data *= Factor;
-        return data;
     }
     public void SetFactor(float newFactor)
     {
@@ -59,10 +58,9 @@ public class FloatAdder : Modifier<float>
         SetFactorLambda(factorLambda);
     }
 
-    public override float Modify(ref float data, in bool mode)
+    public override void Modify(ref float data, in bool mode)
     {
         data += Factor;
-        return data;
     }
     public void SetFactor(float newFactor)
     {

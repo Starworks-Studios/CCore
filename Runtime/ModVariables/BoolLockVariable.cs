@@ -8,15 +8,11 @@ public abstract class ABoolLock : Modifier<bool, bool>
 {
     public abstract bool IsLocked { get; }
     public void UnlockAndRemove() { RemoveFromAllModifiables(); }
-    public override bool Modify(ref bool value, in bool mode)
+    public override void Modify(ref bool value, in bool mode)
     {
         if (IsLocked)
         {
-            return true;
-        }
-        else
-        {
-            return value;
+            value = true;
         }
     }
 }
